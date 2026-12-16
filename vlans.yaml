@@ -1,0 +1,5 @@
+vlans:
+  - id: 3721
+    name: NA_LAB_USERS
+  - id: 3722
+    name: NA_LAB_VOICE

@@ -1,0 +1,15 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+
+# ความลับ
+.env
+
+# backup config
+backups/
+*.cfg
+
+# Claude Code
+CLAUDE.md
+.claude/

@@ -1,0 +1,36 @@
+# type:    required = ต้องมี, forbidden = ห้ามมี
+# pattern: regex ที่ใช้ตรวจแต่ละบรรทัด
+# section: (ไม่บังคับ) ตรวจเฉพาะบล็อกที่หัวบล็อกตรงกับ regex นี้ ต้องผ่านทุกบล็อก
+rules:
+  - name: มี NTP server
+    type: required
+    pattern: '^ntp server \S+'
+
+  - name: มี banner เตือนก่อนล็อกอิน
+    type: required
+    pattern: '^banner (motd|login) '
+
+  - name: log มีวันเวลากำกับ
+    type: required
+    pattern: '^service timestamps log datetime'
+
+  - name: เข้ารหัส password ใน config
+    type: required
+    pattern: '^service password-encryption$'
+
+  - name: ปิด domain lookup (พิมพ์คำสั่งผิดแล้วไม่ค้าง)
+    type: required
+    pattern: '^no ip domain[ -]lookup$'
+
+  - name: ใช้ rapid-pvst
+    type: required
+    pattern: '^spanning-tree mode rapid-pvst$'
+
+  - name: ไม่เปิด HTTP แบบไม่เข้ารหัส
+    type: forbidden
+    pattern: '^ip http server$'
+
+  - name: VTY รับเฉพาะ SSH
+    type: required
+    section: '^line vty '
+    pattern: '^transport input ssh$'
