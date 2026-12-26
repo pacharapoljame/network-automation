@@ -1,6 +1,4 @@
-# ตรวจ running-config ตามกฎใน standards.yaml (read-only)
-# python check_compliance.py ตรวจจากอุปกรณ์
-# python check_compliance.py --file backups/xxx.cfg   ตรวจจากไฟล์
+# ตรวจ running-config ตามกฎใน standards.yaml
 
 
 import argparse
@@ -21,7 +19,7 @@ STANDARDS_FILE = Path(__file__).parent / "config" / "standards.yaml"
 
 
 def load_rules(path):
-    #อ่านกฎจาก YAML และตรวจรูปแบบของกฎ
+    # อ่านและตรวจรูปแบบกฎ
     data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
     rules = data.get("rules") or []
     if not rules:
@@ -39,9 +37,9 @@ def load_rules(path):
 
 
 def get_sections(config, section_pattern):
-    # หาบล็อกที่หัวบล็อกตรงกับ section_pattern แล้วคืน list ของ (หัวบล็อก, [บรรทัดลูก]) config ของ Cisco ใช้การย่อหน้าบรรทัดลูกขึ้นต้นด้วยช่องว่าง
+    # แยก config เป็นบล็อก: (หัวบล็อก, [บรรทัดลูก])
     sections = []
-    children = None  # None = อยู่นอกบล็อกที่ตรวจ
+    children = None  # None = อยู่นอกบล็อก
     for line in config.splitlines():
         if line.startswith(" "):
             if children is not None:
@@ -55,13 +53,13 @@ def get_sections(config, section_pattern):
 
 
 def check_lines(rule, lines):
-    # ตรวจกฎ 1 ข้อกับกลุ่มบรรทัด คืนค่า True ถ้าผ่าน
+    # ตรวจกฎ 1 ข้อกับกลุ่มบรรทัด
     found = any(re.search(rule["pattern"], line) for line in lines)
     return found if rule["type"] == "required" else not found
 
 
 def check_rule(rule, config):
-    # คืนค่า (ผ่านไหม, รายละเอียดเมื่อไม่ผ่าน)
+    # ผลตรวจกฎ 1 ข้อ: (ผ่านไหม, รายละเอียด)
     problem = "ไม่พบใน config" if rule["type"] == "required" else "พบสิ่งที่ห้ามมี"
 
     if "section" not in rule:
@@ -70,7 +68,7 @@ def check_rule(rule, config):
 
     sections = get_sections(config, rule["section"])
     if not sections:
-        # ไม่มีบล็อกให้ตรวจ required ไม่ผ่าน, forbidden ผ่าน
+        # ไม่มีบล็อกให้ตรวจ
         passed = rule["type"] == "forbidden"
         return passed, "" if passed else "ไม่พบบล็อกที่ต้องตรวจ"
 
@@ -79,7 +77,7 @@ def check_rule(rule, config):
 
 
 def get_config(file):
-    # อ่าน config จากไฟล์ ถ้าไม่ระบุไฟล์จะดึงจากอุปกรณ์
+    # อ่าน config จากไฟล์หรือจากอุปกรณ์
     if file:
         return file.read_text(encoding="utf-8")
     with ConnectHandler(**get_device_params()) as conn:
@@ -120,5 +118,5 @@ def main():
 
 
 if __name__ == "__main__":
-    # exit code 0 = ผ่านหมด, 1 = มีข้อไม่ผ่าน, 2 = ตรวจไม่ได้
+    # exit code: 0 ผ่าน, 1 ไม่ผ่าน, 2 ตรวจไม่ได้
     sys.exit(main())

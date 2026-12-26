@@ -1,6 +1,5 @@
-# ย้ายการเข้าอุปกรณ์จาก Telnet เป็น SSH แล้วปิด Telnet ที่ VTY
-# ทำ 3 ช่วง และไม่ไปช่วงถัดไปจนกว่าทุกเครื่องผ่าน เพื่อไม่ให้ล็อกตัวเองออก
-# ไม่บันทึกลง startup-config
+# เปิด SSH แล้วปิด Telnet ทุกเครื่อง
+# ทำทีละช่วง ช่วงถัดไปเริ่มเมื่อทุกเครื่องผ่าน
 
 import re
 import sys
@@ -18,7 +17,7 @@ SSH = "cisco_ios"
 
 
 def ssh_commands(show_ip_ssh):
-    # สร้าง key เฉพาะตอนที่ SSH ยังไม่มี key ใช้ ถ้ามีอยู่แล้วคำสั่งนี้จะถามยืนยันจนค้าง
+    # สร้าง key เฉพาะเมื่อ SSH ยังปิด
     if "SSH Disabled" in show_ip_ssh:
         return ["crypto key generate rsa modulus 2048", "ip ssh version 2"]
     return ["ip ssh version 2"]
@@ -71,12 +70,12 @@ def run_phase(nr, platform, title, task, **kwargs):
 
 
 def migrate(nr, rules):
-    # เช็กก่อนว่าเครื่องไหนเข้า SSH ได้แล้ว (เช่นรันซ้ำหลังปิด Telnet ไปบางเครื่อง) จะได้ข้ามช่วง 1
+    # หาเครื่องที่เข้า SSH ได้แล้ว
     nr.close_connections()
     for host in nr.inventory.hosts.values():
         host.platform = SSH
     need_telnet = set(failed(nr.run(task=verify_ssh)))
-    # Nornir จะข้ามเครื่องที่เคยล้มในการรันครั้งถัดไป ต้องล้างก่อน
+    # ล้างรายการเครื่องที่ล้ม
     nr.data.reset_failed_hosts()
     todo = nr.filter(filter_func=lambda h: h.name in need_telnet)
 

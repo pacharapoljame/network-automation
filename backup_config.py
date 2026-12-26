@@ -1,4 +1,4 @@
-# บันทึก running-config ลง backups/<hostname>_<วันเวลา>.cfg
+# backup running-config ของเครื่องเดียว
 
 from datetime import datetime
 from pathlib import Path
@@ -11,7 +11,7 @@ from netmiko.exceptions import (
 
 from get_device_info import get_device_params
 
-# config มี hash รหัสผ่าน ห้ามนำโฟลเดอร์นี้ขึ้น git
+# โฟลเดอร์เก็บ backup (ไม่ขึ้น git)
 BACKUP_DIR = Path(__file__).parent / "backups"
 
 

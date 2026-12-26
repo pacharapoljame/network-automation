@@ -1,6 +1,4 @@
-# สร้างหรือลบ VLAN ตาม vlans.yaml แล้วตรวจผล (ไม่บันทึกลง startup-config)
-# python deploy_vlans.py สร้าง VLAN
-# python deploy_vlans.py --remove ลบ VLAN
+# สร้างหรือลบ VLAN ตาม vlans.yaml แล้วตรวจผล
 
 
 import argparse
@@ -17,12 +15,12 @@ from get_device_info import get_device_params
 
 VLAN_FILE = Path(__file__).parent / "config" / "vlans.yaml"
 
-# 1 = default, 1002-1005 = VLAN สงวนของ Cisco
+# VLAN สงวน
 RESERVED_VLANS = {1, 1002, 1003, 1004, 1005}
 
 
 def load_vlans(path):
-    # อ่าน VLAN จาก YAML และตรวจความถูกต้องของ id และชื่อ
+    # อ่านและตรวจ VLAN จาก YAML
     data = yaml.safe_load(path.read_text(encoding="utf-8"))
     vlans = data.get("vlans", []) if data else []
 
@@ -37,7 +35,7 @@ def load_vlans(path):
 
 
 def build_commands(vlans, remove=False):
-    # แปลงรายการ VLAN เป็นคำสั่ง config
+    # แปลง VLAN เป็นคำสั่ง config
     if remove:
         return [f"no vlan {v['id']}" for v in vlans]
 

@@ -1,4 +1,4 @@
-# backup running-config ทุกเครื่องใน inventory พร้อมกัน ลง backups/<hostname>_<วันเวลา>.cfg
+# backup running-config ทุกเครื่องพร้อมกัน
 
 import sys
 from datetime import datetime
@@ -9,7 +9,7 @@ from nornir_netmiko.tasks import netmiko_send_command
 
 from load_inventory import error_message, host_exception, init_nornir, require_full_config
 
-# config มี hash รหัสผ่าน ห้ามนำโฟลเดอร์นี้ขึ้น git
+# โฟลเดอร์เก็บ backup (ไม่ขึ้น git)
 BACKUP_DIR = Path(__file__).parent / "backups"
 
 

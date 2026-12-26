@@ -1,5 +1,4 @@
-# ส่ง config มาตรฐานใน baseline.yaml ไปทุกเครื่องใน inventory แล้วแสดงผลตรวจก่อน/หลัง
-# ไม่บันทึกลง startup-config
+# ส่ง config มาตรฐานไปทุกเครื่อง แล้วแสดงผลตรวจก่อน/หลัง
 
 import ipaddress
 import re
@@ -16,7 +15,7 @@ from load_inventory import error_message, host_exception, init_nornir, require_f
 
 BASELINE_FILE = Path(__file__).parent / "config" / "baseline.yaml"
 LAB_NETWORK = ipaddress.ip_network("10.10.20.0/24")
-# คำสั่ง banner ทำให้ Netmiko ไม่ตรวจผลทีละบรรทัด จึงต้องดัก error ของ IOS เอง
+# ข้อความ error ของ IOS
 DEVICE_ERROR = r"% ?(Invalid|Incomplete|Ambiguous)"
 
 
@@ -35,7 +34,7 @@ def commands_for(host, baseline):
 
 
 def check_lab_hosts(nr):
-    # กันส่ง config ไปเครื่องที่ไม่ใช่ lab ส่วนตัว เช่น Always-On ที่ใช้ร่วมกับคนอื่น
+    # อนุญาตเฉพาะเครื่องในวง lab
     for name, host in nr.inventory.hosts.items():
         try:
             in_lab = ipaddress.ip_address(host.hostname) in LAB_NETWORK

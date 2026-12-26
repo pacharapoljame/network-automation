@@ -1,4 +1,4 @@
-# ตรวจ running-config ทุกเครื่องใน inventory ตามกฎใน standards.yaml (read-only)
+# ตรวจ running-config ทุกเครื่องตามกฎใน standards.yaml
 
 import re
 import sys
@@ -42,7 +42,7 @@ def summarize(rules, configs):
         passed_hosts += not failed
 
     print(f"\nผ่านครบ {passed_hosts}/{len(configs)} เครื่อง")
-    # exit code 0 = ผ่านหมด, 1 = มีข้อไม่ผ่าน, 2 = มีเครื่องที่ตรวจไม่ได้
+    # exit code: 0 ผ่าน, 1 ไม่ผ่าน, 2 มีเครื่องที่ตรวจไม่ได้
     if unreadable:
         return 2
     return 0 if passed_hosts == len(configs) else 1

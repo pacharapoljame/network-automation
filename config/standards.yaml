@@ -1,6 +1,6 @@
 # type:    required = ต้องมี, forbidden = ห้ามมี
-# pattern: regex ที่ใช้ตรวจแต่ละบรรทัด
-# section: (ไม่บังคับ) ตรวจเฉพาะบล็อกที่หัวบล็อกตรงกับ regex นี้ ต้องผ่านทุกบล็อก
+# pattern: regex ตรวจทีละบรรทัด
+# section: (ไม่บังคับ) ตรวจเฉพาะในบล็อกที่ตรงกับ regex นี้
 rules:
   - name: มี NTP server
     type: required

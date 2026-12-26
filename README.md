@@ -1,9 +1,9 @@
 # Network Automation ด้วย Python
 
-ชุดสคริปต์ Python สำหรับจัดการอุปกรณ์ Cisco IOS XE ผ่าน SSH โดยใช้ Netmiko
-ครอบคลุมการดึงข้อมูลอุปกรณ์ สำรอง config สร้าง VLAN และตรวจ config ตามมาตรฐาน
+สคริปต์ Python สำหรับจัดการอุปกรณ์ Cisco IOS XE: ดึงข้อมูล, backup config, สร้าง VLAN, ส่ง config มาตรฐาน และตรวจ config ตามกฎ
 
-ทดสอบกับ Catalyst 9000v บน Cisco DevNet Always-On Sandbox
+- สคริปต์เครื่องเดียว (Netmiko) ทดสอบกับ Catalyst 9000v บน DevNet Always-On Sandbox
+- สคริปต์หลายเครื่อง (Nornir) ทดสอบกับ lab 4 เครื่อง (router 2, switch 2) บน DevNet CML Sandbox
 
 ## สคริปต์
 
