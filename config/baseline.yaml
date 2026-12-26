@@ -1,0 +1,12 @@
+# คำสั่งมาตรฐาน: all ส่งทุกเครื่อง ตามด้วยกลุ่มที่เครื่องนั้นอยู่
+all:
+  - service password-encryption
+  - no ip domain lookup
+  - no ip http server
+  # lab อาจออกเน็ตไม่ได้ จึงอาจซิงก์เวลาไม่ได้จริง
+  - ntp server 216.239.35.0
+  - "banner motd #Authorized access only#"
+
+switches:
+  # ส่งเป็นคำสั่งสุดท้าย เพราะพอร์ตอาจหยุดชั่วคราวตอน STP คำนวณใหม่
+  - spanning-tree mode rapid-pvst

@@ -17,7 +17,7 @@ from netmiko.exceptions import (
 
 from get_device_info import get_device_params
 
-STANDARDS_FILE = Path(__file__).parent / "standards.yaml"
+STANDARDS_FILE = Path(__file__).parent / "config" / "standards.yaml"
 
 
 def load_rules(path):

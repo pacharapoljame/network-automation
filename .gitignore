@@ -1,5 +1,8 @@
 # Python
 __pycache__/
+.pytest_cache/
+# test เก็บไว้ในเครื่อง ไม่ขึ้น GitHub
+tests/
 *.pyc
 .venv/
 
@@ -10,6 +13,7 @@ __pycache__/
 backups/
 *.cfg
 
-# Claude Code
+# Claude Code และบันทึกการออกแบบ
 CLAUDE.md
 .claude/
+docs/

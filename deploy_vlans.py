@@ -15,7 +15,7 @@ from netmiko.exceptions import (
 
 from get_device_info import get_device_params
 
-VLAN_FILE = Path(__file__).parent / "vlans.yaml"
+VLAN_FILE = Path(__file__).parent / "config" / "vlans.yaml"
 
 # 1 = default, 1002-1005 = VLAN สงวนของ Cisco
 RESERVED_VLANS = {1, 1002, 1003, 1004, 1005}

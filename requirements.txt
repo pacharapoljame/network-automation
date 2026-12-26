@@ -1,2 +1,4 @@
 netmiko==4.8.0
 PyYAML==6.0.4
+nornir==3.7.0
+nornir-netmiko==1.1.0

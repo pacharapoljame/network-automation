@@ -1,0 +1,4 @@
+# รหัสผ่านใส่ตอนรัน 
+username: cisco
+# รัน enable_ssh.py ทุกครั้งที่จอง lab ใหม่ (lab เริ่มต้นใช้ Telnet)
+platform: cisco_ios

@@ -1,0 +1,19 @@
+R1:
+  hostname: 10.10.20.171
+  groups:
+    - routers
+
+R2:
+  hostname: 10.10.20.172
+  groups:
+    - routers
+
+SW1:
+  hostname: 10.10.20.173
+  groups:
+    - switches
+
+SW2:
+  hostname: 10.10.20.174
+  groups:
+    - switches
